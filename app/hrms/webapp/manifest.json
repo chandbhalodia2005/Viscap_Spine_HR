@@ -1,111 +1,332 @@
 {
+
   "_version": "1.65.0",
+
   "sap.app": {
+
     "id": "com.viscap.hrms",
+
     "type": "application",
+
     "i18n": "i18n/i18n.properties",
+
     "title": "VISCAP HRMS",
+
     "description": "HR Self Service Portal",
-    "applicationVersion": {
-      "version": "1.0.0"
-    },
+
+    "applicationVersion": { "version": "1.0.0" },
+
     "dataSources": {
+
       "hrmsService": {
+
         "uri": "/odata/v4/hrms/",
+
         "type": "OData",
-        "settings": {
-          "odataVersion": "4.0"
-        }
+
+        "settings": { "odataVersion": "4.0" }
+
       }
+
     }
+
   },
+
   "sap.ui": {
+
     "technology": "UI5",
-    "deviceTypes": {
-      "desktop": true,
-      "tablet": true,
-      "phone": true
-    }
+
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+
   },
+
   "sap.fiori": {
+
     "registrationIds": [],
+
     "archeType": "transactional"
+
   },
+
   "sap.ui5": {
+
     "flexEnabled": false,
+
     "rootView": {
+
       "viewName": "com.viscap.hrms.view.App",
+
       "type": "XML",
+
       "async": true,
+
       "id": "app"
+
     },
+
     "dependencies": {
+
       "minUI5Version": "1.108.0",
+
       "libs": {
-        "sap.m": {},
-        "sap.ui.core": {},
-        "sap.f": {},
-        "sap.ui.layout": {},
+
+        "sap.m":          {},
+
+        "sap.ui.core":    {},
+
+        "sap.f":          {},
+
+        "sap.ui.layout":  {},
+
         "sap.ui.unified": {},
-        "sap.uxap": {},
-        "sap.tnt": {}
+
+        "sap.uxap":       {},
+
+        "sap.tnt":        {}
+
       }
+
     },
-    "contentDensities": {
-      "compact": true,
-      "cozy": true
-    },
+
+    "contentDensities": { "compact": true, "cozy": true },
+
     "models": {
+
       "i18n": {
+
         "type": "sap.ui.model.resource.ResourceModel",
+
         "settings": {
+
           "bundleName": "com.viscap.hrms.i18n.i18n",
+
           "supportedLocales": [""],
+
           "fallbackLocale": ""
+
         }
+
       },
+
       "hrms": {
+
         "dataSource": "hrmsService",
+
         "preload": true,
+
         "type": "sap.ui.model.odata.v4.ODataModel",
+
         "settings": {
+
           "synchronizationMode": "None",
+
           "operationMode": "Server",
+
           "autoExpandSelect": true,
+
           "earlyRequests": true
+
         }
+
       }
+
     },
+
     "routing": {
+
       "config": {
+
         "routerClass": "sap.m.routing.Router",
+
         "viewType": "XML",
+
         "viewPath": "com.viscap.hrms.view",
+
         "controlId": "idAppControl",
+
         "controlAggregation": "pages",
+
         "async": true,
+
         "transition": "slide"
+
       },
+
       "routes": [
-        { "pattern": "login",      "name": "login",      "target": "login"      },
-        { "pattern": "",           "name": "dashboard",  "target": "dashboard"  },
-        { "pattern": "attendance", "name": "attendance", "target": "attendance" },
-        { "pattern": "leave",      "name": "leave",      "target": "leave"      },
-        { "pattern": "salary",     "name": "salary",     "target": "salary"     },
-        { "pattern": "profile",    "name": "profile",    "target": "profile"    },
-        { "pattern": "employment", "name": "employment", "target": "employment" },
-        { "pattern": "contact",    "name": "contact",    "target": "contact"    }
+
+        { "pattern": "login",                      "name": "login",                      "target": "login"                      },
+
+        { "pattern": "",                            "name": "dashboard",                  "target": "dashboard"                  },
+
+        { "pattern": "attendance",                  "name": "attendance",                 "target": "attendance"                 },
+ 
+        { "pattern": "leaveMenu",                   "name": "leaveMenu",                  "target": "leaveMenu"                  },
+
+        { "pattern": "leave",                       "name": "leave",                      "target": "leave"                      },
+
+        { "pattern": "leaveMyInfo",                 "name": "leaveMyInfo",                "target": "leaveMyInfo"                },
+
+        { "pattern": "leavePlanner",                "name": "leavePlanner",               "target": "leavePlanner"               },
+
+        { "pattern": "outdoorDuty",                 "name": "outdoorDuty",                "target": "outdoorDuty"                },
+
+        { "pattern": "compOff",                     "name": "compOff",                    "target": "compOff"                    },
+ 
+        { "pattern": "salary",                      "name": "salary",                     "target": "salary"                     },
+
+        { "pattern": "salary-ctc",                  "name": "salary-ctc",                 "target": "salary-ctc"                 },
+
+        { "pattern": "salary-payslip",              "name": "salary-payslip",             "target": "salary-payslip"             },
+
+        { "pattern": "salary-monthly-report",       "name": "salary-monthly-report",      "target": "salary-monthly-report"      },
+ 
+        { "pattern": "profile",                     "name": "profile",                    "target": "profile"                    },
+
+        { "pattern": "employment",                  "name": "employment",                 "target": "employment"                 },
+
+        { "pattern": "contact",                     "name": "contact",                    "target": "contact"                    },
+
+        { "pattern": "personal",                    "name": "personal",                   "target": "personal"                   },
+ 
+        { "pattern": "edit-profile",                "name": "edit-profile",               "target": "edit-profile"               },
+
+        { "pattern": "edit-contact",                "name": "edit-contact",               "target": "edit-contact"               },
+
+        { "pattern": "edit-personal",               "name": "edit-personal",              "target": "edit-personal"              },
+
+        { "pattern": "edit-immigration",            "name": "edit-immigration",           "target": "edit-immigration"           },
+
+        { "pattern": "edit-visa",                   "name": "edit-visa",                  "target": "edit-visa"                  },
+
+        { "pattern": "edit-driving-license",        "name": "edit-driving-license",       "target": "edit-driving-license"       },
+
+        { "pattern": "edit-family",                 "name": "edit-family",                "target": "edit-family"                },
+
+        { "pattern": "edit-skills",                 "name": "edit-skills",                "target": "edit-skills"                },
+
+        { "pattern": "edit-nominee",                "name": "edit-nominee",               "target": "edit-nominee"               },
+
+        { "pattern": "edit-languages",              "name": "edit-languages",             "target": "edit-languages"             },
+
+        { "pattern": "edit-qualification",          "name": "edit-qualification",         "target": "edit-qualification"         },
+
+        { "pattern": "edit-previous-experience",    "name": "edit-previous-experience",   "target": "edit-previous-experience"   },
+ 
+        { "pattern": "view-statutory",              "name": "view-statutory",             "target": "view-statutory"             },
+
+        { "pattern": "view-family",                 "name": "view-family",                "target": "view-family"                },
+
+        { "pattern": "view-nominee",                "name": "view-nominee",               "target": "view-nominee"               },
+
+        { "pattern": "view-immigration",            "name": "view-immigration",           "target": "view-immigration"           },
+
+        { "pattern": "view-driving-license",        "name": "view-driving-license",       "target": "view-driving-license"       },
+
+        { "pattern": "view-skills",                 "name": "view-skills",                "target": "view-skills"                },
+
+        { "pattern": "view-languages",              "name": "view-languages",             "target": "view-languages"             },
+
+        { "pattern": "view-qualification",          "name": "view-qualification",         "target": "view-qualification"         },
+
+        { "pattern": "view-social-details",         "name": "view-social-details",        "target": "view-social-details"        },
+
+        { "pattern": "view-assets",                 "name": "view-assets",                "target": "view-assets"                },
+
+        { "pattern": "view-policy",                 "name": "view-policy",                "target": "view-policy"                },
+ 
+        { "pattern": "change-password",             "name": "change-password",            "target": "change-password"            }
+
       ],
+
       "targets": {
-        "login":      { "viewName": "Login",      "viewLevel": 0 },
-        "dashboard":  { "viewName": "Dashboard",  "viewLevel": 1 },
-        "attendance": { "viewName": "Attendance", "viewLevel": 1 },
-        "leave":      { "viewName": "Leave",      "viewLevel": 1 },
-        "salary":     { "viewName": "Salary",     "viewLevel": 1 },
-        "profile":    { "viewName": "Profile",    "viewLevel": 1 },
-        "employment": { "viewName": "Employment", "viewLevel": 1 },
-        "contact":    { "viewName": "Contact",    "viewLevel": 1 }
+
+        "login":                     { "viewName": "Login",                   "viewLevel": 0, "transition": "fade"  },
+
+        "dashboard":                 { "viewName": "Dashboard",               "viewLevel": 1, "transition": "slide" },
+
+        "attendance":                { "viewName": "Attendance",              "viewLevel": 2, "transition": "slide" },
+ 
+        "leaveMenu":                 { "viewName": "LeaveMenu",               "viewLevel": 2, "transition": "slide" },
+
+        "leave":                     { "viewName": "Leave",                   "viewLevel": 3, "transition": "slide" },
+
+        "leaveMyInfo":               { "viewName": "LeaveMyInfo",             "viewLevel": 3, "transition": "slide" },
+
+        "leavePlanner":              { "viewName": "LeavePlanner",            "viewLevel": 3, "transition": "slide" },
+
+        "outdoorDuty":               { "viewName": "OutdoorDuty",             "viewLevel": 3, "transition": "slide" },
+
+        "compOff":                   { "viewName": "CompOff",                 "viewLevel": 3, "transition": "slide" },
+ 
+        "salary":                    { "viewName": "Salary",                  "viewLevel": 2, "transition": "slide" },
+
+        "salary-ctc":                { "viewName": "SalaryCTC",               "viewLevel": 3, "transition": "slide" },
+
+        "salary-payslip":            { "viewName": "SalaryPayslip",           "viewLevel": 3, "transition": "slide" },
+
+        "salary-monthly-report":     { "viewName": "SalaryMonthlyReport",     "viewLevel": 3, "transition": "slide" },
+ 
+        "profile":                   { "viewName": "Profile",                 "viewLevel": 2, "transition": "slide" },
+
+        "employment":                { "viewName": "Employment",              "viewLevel": 2, "transition": "slide" },
+
+        "contact":                   { "viewName": "Contact",                 "viewLevel": 2, "transition": "slide" },
+
+        "personal":                  { "viewName": "Personal",                "viewLevel": 2, "transition": "slide" },
+ 
+        "edit-profile":              { "viewName": "EditProfile",             "viewLevel": 3, "transition": "slide" },
+
+        "edit-contact":              { "viewName": "EditContact",             "viewLevel": 3, "transition": "slide" },
+
+        "edit-personal":             { "viewName": "EditPersonal",            "viewLevel": 3, "transition": "slide" },
+
+        "edit-immigration":          { "viewName": "EditImmigration",         "viewLevel": 3, "transition": "slide" },
+
+        "edit-visa":                 { "viewName": "EditVisa",                "viewLevel": 3, "transition": "slide" },
+
+        "edit-driving-license":      { "viewName": "EditDrivingLicense",      "viewLevel": 3, "transition": "slide" },
+
+        "edit-family":               { "viewName": "EditFamily",              "viewLevel": 3, "transition": "slide" },
+
+        "edit-skills":               { "viewName": "EditSkills",              "viewLevel": 3, "transition": "slide" },
+
+        "edit-nominee":              { "viewName": "EditNominee",             "viewLevel": 3, "transition": "slide" },
+
+        "edit-languages":            { "viewName": "EditLanguages",           "viewLevel": 3, "transition": "slide" },
+
+        "edit-qualification":        { "viewName": "EditQualification",       "viewLevel": 3, "transition": "slide" },
+
+        "edit-previous-experience":  { "viewName": "EditPreviousExperience",  "viewLevel": 3, "transition": "slide" },
+ 
+        "view-statutory":            { "viewName": "ViewStatutory",           "viewLevel": 3, "transition": "slide" },
+
+        "view-family":               { "viewName": "ViewFamily",              "viewLevel": 3, "transition": "slide" },
+
+        "view-nominee":              { "viewName": "ViewNominee",             "viewLevel": 3, "transition": "slide" },
+
+        "view-immigration":          { "viewName": "ViewImmigration",         "viewLevel": 3, "transition": "slide" },
+
+        "view-driving-license":      { "viewName": "ViewDrivingLicense",      "viewLevel": 3, "transition": "slide" },
+
+        "view-skills":               { "viewName": "ViewSkills",              "viewLevel": 3, "transition": "slide" },
+
+        "view-languages":            { "viewName": "ViewLanguages",           "viewLevel": 3, "transition": "slide" },
+
+        "view-qualification":        { "viewName": "ViewQualification",       "viewLevel": 3, "transition": "slide" },
+
+        "view-social-details":       { "viewName": "ViewSocialDetails",       "viewLevel": 3, "transition": "slide" },
+
+        "view-assets":               { "viewName": "ViewAssets",              "viewLevel": 3, "transition": "slide" },
+
+        "view-policy":               { "viewName": "ViewPolicy",              "viewLevel": 3, "transition": "slide" },
+ 
+        "change-password":           { "viewName": "ChangePassword",          "viewLevel": 2, "transition": "slide" }
+
       }
+
     }
+
   }
+
 }
+ 
